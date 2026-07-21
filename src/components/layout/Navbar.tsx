@@ -1,32 +1,32 @@
 import Link from "next/link";
 import { NAV_LINKS } from "@/constants";
 import MobileNav from "@/components/ui/MobileNav";
-import TitaniumLogo from "@/components/ui/TitaniumLogo";
+import OrbitLogo from "@/components/ui/TitaniumLogo";
 import Container from "@/components/ui/Container";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-zinc-200">
-      <Container as="nav" className="h-14 flex items-center justify-between" aria-label="Main navigation">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-zinc-100">
+      <Container as="nav" className="h-24 flex items-center justify-between" aria-label="Main navigation">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 group"
-          aria-label="TITANIUM.AI — Home"
+          className="flex items-center gap-3 group"
+          aria-label="Orbit — Home"
         >
-          <TitaniumLogo className="w-7 h-7" />
-          <span className="font-condensed font-bold text-lg tracking-[0.15em] text-zinc-900 group-hover:text-[#f05a00] transition-colors">
-            TITANIUM.AI
+          <OrbitLogo className="w-10 h-10 text-[#FF5500]" />
+          <span className="font-condensed font-bold text-3xl tracking-tighter text-zinc-900 uppercase italic">
+            ORBIT
           </span>
         </Link>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-8" role="list">
+        <ul className="hidden lg:flex items-center gap-12" role="list">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="font-condensed font-semibold text-xs tracking-[0.15em] text-zinc-500 hover:text-zinc-900 transition-colors uppercase"
+                className="font-condensed font-semibold text-[13px] tracking-[0.15em] text-zinc-400 hover:text-[#FF5500] transition-colors uppercase"
               >
                 {link.label}
               </Link>
@@ -38,10 +38,9 @@ export default function Navbar() {
         <div className="hidden md:flex items-center">
           <Link
             href="#contact"
-            className="font-condensed font-bold text-xs tracking-[0.15em] px-5 py-2.5 bg-[#f05a00] text-white hover:bg-[#d94f00] transition-colors"
-            aria-label="Get your website — Contact us"
+            className="font-condensed font-bold text-[12px] tracking-[0.2em] px-10 py-4 bg-[#111111] text-white hover:bg-[#FF5500] transition-all uppercase"
           >
-            GET YOUR WEBSITE
+            START PROJECT
           </Link>
         </div>
 

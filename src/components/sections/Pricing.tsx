@@ -1,88 +1,88 @@
 import { PRICING_FEATURES } from "@/constants";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import Container from "@/components/ui/Container";
+import Section from "@/components/ui/Section";
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="bg-white py-16 md:py-24" aria-label="Pricing Plans">
-      <Container>
-        {/* Header */}
-        <AnimatedSection className="text-center mb-12">
-          <span className="font-condensed font-bold text-xs tracking-[0.3em] text-[#f05a00] uppercase">
-            SIMPLE TIERS
-          </span>
-          <h2 className="font-condensed font-black text-4xl md:text-5xl text-zinc-900 uppercase tracking-tight mt-2 leading-none">
-            PRICING PLANS
+    <Section id="pricing" label="System Configuration" className="bg-[#F4F4F4]">
+      {/* Header - Centered */}
+      <div className="flex flex-col items-center text-center mb-24">
+        <AnimatedSection>
+          <span className="eyebrow mb-6 block">SCALABLE TIERS</span>
+          <h2 className="heading-heavy text-[56px] md:text-[80px] text-zinc-900">
+            SYSTEM CONFIGURATION
           </h2>
         </AnimatedSection>
+      </div>
 
-        {/* Pricing Table */}
-        <AnimatedSection delay={150}>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse min-w-[600px]" role="table">
-              {/* Header Row */}
+      {/* Industrial Pricing Table - Centered with consistent width */}
+      <div className="max-w-5xl mx-auto w-full px-4">
+        <AnimatedSection delay={200}>
+          <div className="overflow-hidden border-2 border-[#111111] bg-white shadow-2xl">
+            <table className="w-full border-collapse" role="table">
               <thead>
-                <tr>
-                  <th className="bg-zinc-900 text-white font-condensed font-bold text-xs tracking-[0.2em] uppercase text-left py-4 px-6 w-[40%]">
-                    WHAT&apos;S INCLUDED
+                <tr className="bg-[#111111]">
+                  <th className="py-10 px-10 text-left border-r border-zinc-800 w-1/3">
+                    <span className="font-condensed font-bold text-[13px] tracking-[0.2em] text-white uppercase">ARCHITECTURE</span>
                   </th>
-                  <th className="bg-zinc-700 text-white font-condensed font-bold text-xs tracking-[0.2em] uppercase text-center py-4 px-6 w-[30%]">
-                    SMALL SHOP
+                  <th className="py-10 px-10 text-center border-r border-zinc-800 w-1/3">
+                    <span className="font-condensed font-bold text-[13px] tracking-[0.2em] text-white uppercase">BASIC NODE</span>
                   </th>
-                  <th className="bg-zinc-700 text-white font-condensed font-bold text-xs tracking-[0.2em] uppercase text-center py-4 px-6 w-[30%]">
-                    GROWTH PLAN
+                  <th className="py-10 px-10 text-center w-1/3">
+                    <span className="font-condensed font-bold text-[13px] tracking-[0.2em] text-white uppercase">ORBIT PRO</span>
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-zinc-100">
                 {PRICING_FEATURES.map((feature) => (
-                  <tr key={feature.label} className="border-b border-zinc-200">
-                    <td className="bg-zinc-100 font-condensed font-bold text-xs tracking-[0.15em] uppercase text-zinc-900 py-4 px-6">
-                      {feature.label}
+                  <tr key={feature.label} className="group hover:bg-zinc-50 transition-colors">
+                    <td className="py-10 px-10 border-r border-zinc-100">
+                      <span className="font-condensed font-bold text-[11px] tracking-[0.15em] text-zinc-400 uppercase group-hover:text-zinc-900 transition-colors">{feature.label}</span>
                     </td>
-                    <td className="text-center font-condensed text-xs tracking-[0.1em] uppercase text-zinc-600 py-4 px-6">
-                      {feature.small}
+                    <td className="py-10 px-10 text-center border-r border-zinc-100">
+                      <span className="font-condensed font-bold text-[13px] text-zinc-900 uppercase tracking-wide">{feature.small}</span>
                     </td>
-                    <td className={`text-center font-condensed text-xs tracking-[0.1em] uppercase py-4 px-6 ${feature.growthHighlight ? "text-[#f05a00] font-bold" : "text-zinc-600"}`}>
-                      {feature.growth}
+                    <td className="py-10 px-10 text-center">
+                      <span className={`font-condensed font-bold text-[13px] uppercase tracking-wide ${feature.growthHighlight ? "text-[#FF5500]" : "text-zinc-900"}`}>
+                        {feature.growth}
+                      </span>
                     </td>
                   </tr>
                 ))}
-
-                {/* Pricing Row */}
-                <tr>
-                  <td className="bg-zinc-800 font-condensed font-bold text-sm tracking-[0.15em] uppercase text-white py-8 px-6">
-                    MONTHLY SUBSCRIPTION
+                
+                {/* Extra Row */}
+                <tr className="group hover:bg-zinc-50 transition-colors">
+                  <td className="py-10 px-10 border-r border-zinc-100">
+                    <span className="font-condensed font-bold text-[11px] tracking-[0.15em] text-zinc-400 uppercase group-hover:text-zinc-900 transition-colors">INVENTORY HEARTBEAT</span>
                   </td>
-                  <td className="bg-zinc-50 text-center py-8 px-6">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="font-condensed font-black text-3xl md:text-4xl text-zinc-900 leading-none">
-                        ₹2,499
-                      </span>
-                      <span className="font-condensed text-[10px] tracking-[0.15em] text-zinc-400 uppercase">
-                        PER MONTH
-                      </span>
-                      <button
-                        className="mt-3 border border-zinc-900 text-zinc-900 font-condensed font-bold text-[10px] tracking-[0.2em] uppercase px-6 py-2.5 hover:bg-zinc-900 hover:text-white transition-colors"
-                        aria-label="Start Small plan at ₹2,499 per month"
-                      >
-                        START SMALL
+                  <td className="py-10 px-10 text-center border-r border-zinc-100">
+                    <span className="font-condensed font-bold text-[13px] text-zinc-900 uppercase tracking-wide">15 MIN INTERVALS</span>
+                  </td>
+                  <td className="py-10 px-10 text-center">
+                    <span className="font-condensed font-bold text-[13px] text-[#FF5500] uppercase tracking-wide">REAL-TIME SYNC</span>
+                  </td>
+                </tr>
+
+                {/* Maintenance Cost Footer */}
+                <tr className="bg-[#111111]">
+                  <td className="py-16 px-10 border-r border-zinc-800">
+                    <span className="heading-heavy text-3xl md:text-4xl text-white">MAINTENANCE</span>
+                  </td>
+                  <td className="py-16 px-10 text-center border-r border-zinc-800">
+                    <div className="flex flex-col items-center">
+                      <span className="heading-heavy text-4xl md:text-5xl text-white leading-none">₹2,499</span>
+                      <span className="font-condensed font-bold text-[11px] tracking-[0.2em] text-zinc-600 uppercase mt-3 italic">PER CYCLE</span>
+                      <button className="mt-10 bg-white text-zinc-900 font-condensed font-bold text-[12px] tracking-[0.25em] px-12 py-5 uppercase hover:bg-[#FF5500] hover:text-white transition-all">
+                        INITIALIZE
                       </button>
                     </div>
                   </td>
-                  <td className="bg-zinc-50 text-center py-8 px-6">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="font-condensed font-black text-3xl md:text-4xl text-[#f05a00] leading-none">
-                        ₹7,499
-                      </span>
-                      <span className="font-condensed text-[10px] tracking-[0.15em] text-zinc-400 uppercase">
-                        PER MONTH
-                      </span>
-                      <button
-                        className="mt-3 bg-[#f05a00] text-white font-condensed font-bold text-[10px] tracking-[0.2em] uppercase px-8 py-2.5 hover:bg-[#d94f00] transition-colors"
-                        aria-label="Go Pro plan at ₹7,499 per month"
-                      >
-                        GO PRO
+                  <td className="py-16 px-10 text-center">
+                    <div className="flex flex-col items-center">
+                      <span className="heading-heavy text-4xl md:text-5xl text-[#FF5500] leading-none">₹7,499</span>
+                      <span className="font-condensed font-bold text-[11px] tracking-[0.2em] text-zinc-600 uppercase mt-3 italic">PER CYCLE</span>
+                      <button className="mt-10 bg-[#FF5500] text-white font-condensed font-bold text-[12px] tracking-[0.25em] px-12 py-5 uppercase hover:bg-white hover:text-[#111111] transition-all">
+                        DEPLOY PRO
                       </button>
                     </div>
                   </td>
@@ -91,12 +91,7 @@ export default function Pricing() {
             </table>
           </div>
         </AnimatedSection>
-      </Container>
-
-      {/* Bottom accent line */}
-      <Container>
-        <div className="mt-16 border-t border-zinc-200" />
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

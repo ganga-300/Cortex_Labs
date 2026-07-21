@@ -16,25 +16,25 @@ export const NAV_LINKS: NavLink[] = [
 
 export const SERVICES: Service[] = [
   {
-    title: "ONLINE STORE",
+    title: "E-COMMERCE",
     description:
-      "A beautiful website for your shop where customers can see your parts, graphics cards, and full PC builds in one place.",
-    badge: "National Reach",
-    badgeSub: "SELL ACROSS INDIA",
+      "Real-time component compatibility logic. Matches GPUs to motherboards via hardware-logic API to eliminate return logistics.",
+    badge: "0.4s Query",
+    badgeSub: "LATENCY METRIC",
   },
   {
-    title: "SALES ASSISTANT",
+    title: "AI BUILDERS",
     description:
-      "An AI bot that answers customer questions 24/7. It helps them pick the right parts for their gaming or work needs.",
-    badge: "24/7 Support",
-    badgeSub: "NEVER MISS A CUSTOMER",
+      "Natural language chat-to-spec engine. Converts \"I want to play Cyberpunk at 4K\" into a validated bill of materials.",
+    badge: "94% Conv.",
+    badgeSub: "EFFICIENCY GAIN",
   },
   {
-    title: "GOOGLE SEARCH",
+    title: "SEO SYNC",
     description:
-      'We make sure your shop shows up when people search for "PC components near me" or specific graphics cards online.',
-    badge: "Top Ranking",
-    badgeSub: "GET FOUND MADE EASY",
+      "Automated structured data injection for every SKU. Dynamic SERP results reflecting real-time inventory levels.",
+    badge: "+210% Reach",
+    badgeSub: "INBOUND TRAFFIC",
   },
 ];
 
@@ -71,35 +71,35 @@ export const NEW_WAY_ITEMS: NewWayItem[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "VIKRAM SINGH",
-    role: "LEAD DEVELOPER",
-    bio: "Vikram leads the team that builds your website. He ensures your store is fast, secure, and always open for business.",
+    role: "SYSTEMS ARCHITECT",
+    bio: "Vikram leads the core infrastructure team. He ensures your digital storefront is secure, lightning-fast, and scalable.",
     imageSrc: "/images/vikram.jpg",
   },
   {
     name: "ANANYA IYER",
     role: "DESIGN LEAD",
-    bio: "Ananya makes sure your website looks premium and is easy for your customers to use on their phones and computers.",
+    bio: "Ananya oversees the visual language of Orbit, ensuring every project meets our premium agency standards.",
     imageSrc: "/images/ananya.jpg",
   },
 ];
 
 export const PRICING_FEATURES: PricingFeature[] = [
   {
-    label: "WEBSITE SETUP",
-    small: "PROFESSIONAL SITE",
-    growth: "CUSTOM PREMIUM SITE",
+    label: "SYSTEM SETUP",
+    small: "CORE BUILD",
+    growth: "CUSTOM ENTERPRISE",
     growthHighlight: true,
   },
   {
-    label: "CUSTOMER CHAT BOT",
-    small: "BASIC HELPER",
-    growth: "ADVANCED SALES BOT",
+    label: "AI INTEGRATION",
+    small: "BASIC NODE",
+    growth: "ADVANCED AGENTS",
     growthHighlight: false,
   },
   {
-    label: "STOCK UPDATES",
-    small: "DAILY SYNC",
-    growth: "INSTANT SYNC",
+    label: "SYNC FREQUENCY",
+    small: "15 MIN SYNC",
+    growth: "INSTANT HEARTBEAT",
     growthHighlight: false,
   },
 ];

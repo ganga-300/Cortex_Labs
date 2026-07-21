@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
 :root {
+  /* Fonts */
   --font-barlow-condensed: "Barlow Condensed", sans-serif;
   --font-barlow: "Barlow", sans-serif;
-  --color-orange: #f05a00;
-  --color-orange-hover: #d94f00;
-  --color-dark: #111111;
-  --color-dark-card: #1e1e1e;
-  --color-dark-section: #222222;
-  --color-muted: #888888;
-  --color-border: #e5e5e5;
-  --color-border-dark: #333333;
+
+  /* Brand colours */
+  --accent: #FF5500;
+  --accent-hover: #E64D00;
+
+  /* Layout tokens */
+  --container-max-w: 1080px; /* More centered focus */
+  --section-py: 5rem;
+  --section-gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-py: 9rem; /* More breathing room */
+  }
 }
 
 * {
@@ -25,128 +33,97 @@ html {
 
 body {
   font-family: var(--font-barlow), sans-serif;
-  cursor: none; /* hide default for custom cursor */
+  cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Touch devices: show default cursor */
-@media (hover: none) {
-  body {
-    cursor: auto;
-  }
+  background-color: #FFFFFF;
+  color: #111111;
+  overflow-x: hidden;
 }
 
 /* Custom cursor */
 .cursor-dot {
   position: fixed;
-  width: 8px;
-  height: 8px;
-  background-color: #f05a00;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
-  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease;
 }
 
 .cursor-ring {
   position: fixed;
-  width: 36px;
-  height: 36px;
-  border: 2px solid #f05a00;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease,
-    opacity 0.2s ease;
-  will-change: transform;
+  transition: all 0.3s ease-out;
 }
 
-.cursor-ring.hovered {
-  width: 56px;
-  height: 56px;
-  border-color: rgba(240, 90, 0, 0.5);
-}
-
-/* Font utility classes */
+/* Typography Polish */
 .font-condensed {
   font-family: var(--font-barlow-condensed), sans-serif;
 }
 
-/* Dotted background pattern */
-.dotted-bg {
-  background-image: radial-gradient(circle, #cccccc 1px, transparent 1px);
-  background-size: 20px 20px;
+.heading-heavy {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 600; /* Medium-Bold for premium look */
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 
-/* Section transitions */
-.section-fade-in {
+.eyebrow {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.outline-text {
+  -webkit-text-stroke: 1px #111111;
+  color: transparent;
+}
+
+/* Container & Gutter */
+.section-py {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.orange-highlight {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  display: inline-block;
+  padding: 0 0.3em;
+  line-height: 1.1;
+}
+
+/* Industrial Borders */
+.border-industrial {
+  border: 2px solid #111111;
+}
+
+.border-industrial-thin {
+  border: 1px solid #E5E5E5;
+}
+
+/* Animations */
+.fade-up {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(20px);
 }
 
-.section-fade-in.visible {
+.fade-up-active {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid #f05a00;
-  outline-offset: 3px;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #f05a00;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #d94f00;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-
-  body {
-    cursor: auto;
-  }
-}
-
-/* Orange highlight text block */
-.orange-highlight {
-  background-color: #f05a00;
-  display: inline-block;
-  padding: 0 4px;
-}
-
-/* Pricing table */
-.pricing-table td,
-.pricing-table th {
-  border: none;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }

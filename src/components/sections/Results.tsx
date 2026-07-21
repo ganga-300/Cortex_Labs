@@ -1,102 +1,122 @@
 import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import Container from "@/components/ui/Container";
+import Section from "@/components/ui/Section";
 
 export default function Results() {
   return (
-    <section id="results" className="bg-white py-16 md:py-24" aria-label="Real Results">
-      <Container>
-        {/* Header */}
+    <Section id="results" label="System Output">
+      {/* Header - Centered */}
+      <div className="flex flex-col items-center text-center mb-20">
         <AnimatedSection>
-          <span className="font-condensed font-bold text-xs tracking-[0.3em] text-[#f05a00] uppercase">
-            OUR WORK
-          </span>
-          <h2 className="font-condensed font-black text-4xl md:text-5xl text-zinc-900 uppercase tracking-tight mt-2 leading-none">
-            REAL RESULTS
+          <span className="eyebrow mb-6 block">PROVEN DEPLOYMENTS</span>
+          <h2 className="heading-heavy text-[56px] md:text-[80px] text-zinc-900 leading-[1]">
+            SYSTEM OUTPUT
           </h2>
         </AnimatedSection>
+      </div>
 
-        {/* Bento Grid */}
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {/* +140% stat card */}
-          <AnimatedSection delay={0} className="col-span-1">
-            <div className="bg-zinc-900 rounded-lg p-6 md:p-8 aspect-square md:aspect-auto md:h-[220px] flex flex-col justify-end">
-              <span className="font-condensed font-black text-4xl md:text-5xl text-[#f05a00] leading-none">
+      {/* Industrial Bento Grid - Centered Inner Width */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 auto-rows-[300px] max-w-6xl mx-auto w-full px-6">
+        
+        {/* +140% Stat Block */}
+        <div className="md:col-span-4 md:row-span-1">
+          <AnimatedSection className="h-full">
+            <div className="bg-[#111111] h-full p-12 flex flex-col justify-end relative overflow-hidden group">
+              <span className="font-condensed font-bold text-[11px] tracking-[0.3em] text-zinc-600 uppercase mb-6 block italic">
+                PERFORMANCE METRIC
+              </span>
+              <span className="heading-heavy text-[64px] md:text-[84px] text-white leading-none tracking-tighter">
                 +140%
               </span>
-              <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                More sales for gaming shops after going online.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* PC Cooler image */}
-          <AnimatedSection delay={80} className="col-span-1">
-            <div className="relative rounded-lg overflow-hidden aspect-square md:aspect-auto md:h-[220px]">
-              <Image
-                src="/images/cooler.jpg"
-                alt="RGB PC cooling fan — gaming hardware"
-                fill
-                sizes="(max-width: 768px) 50vw, 280px"
-                className="object-cover"
-                loading="lazy"
-              />
-            </div>
-          </AnimatedSection>
-
-          {/* Motherboard closeup */}
-          <AnimatedSection delay={160} className="col-span-1 hidden md:block">
-            <div className="relative rounded-lg overflow-hidden h-[220px]">
-              <Image
-                src="/images/result-mobo.jpg"
-                alt="Close-up of motherboard components"
-                fill
-                sizes="280px"
-                className="object-cover"
-                loading="lazy"
-              />
-            </div>
-          </AnimatedSection>
-
-          {/* Dashboard/devices image */}
-          <AnimatedSection delay={200} className="col-span-1">
-            <div className="relative rounded-lg overflow-hidden aspect-square md:aspect-auto md:h-[220px]">
-              <Image
-                src="/images/devices.jpg"
-                alt="Responsive dashboard on multiple devices"
-                fill
-                sizes="(max-width: 768px) 50vw, 280px"
-                className="object-cover"
-                loading="lazy"
-              />
-            </div>
-          </AnimatedSection>
-
-          {/* Instant stat card */}
-          <AnimatedSection delay={280} className="col-span-1">
-            <div className="bg-[#f05a00] rounded-lg p-6 md:p-8 aspect-square md:aspect-auto md:h-[220px] flex flex-col justify-end">
-              <span className="font-condensed font-black text-3xl md:text-4xl text-white leading-none">
-                Instant
-              </span>
-              <p className="text-xs text-orange-100 mt-2 leading-relaxed">
-                Stock updates instantly on your website.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* ₹4.2Cr stat */}
-          <AnimatedSection delay={360} className="col-span-1 hidden md:block">
-            <div className="bg-zinc-100 rounded-lg p-6 md:p-8 h-[220px] flex flex-col justify-end">
-              <span className="font-condensed font-black text-4xl md:text-5xl text-zinc-900 leading-none">
-                ₹4.2Cr
-              </span>
-              <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
-                Total sales managed for our partners.
+              <p className="font-condensed font-bold text-[12px] tracking-[0.1em] text-zinc-500 uppercase mt-6 leading-relaxed">
+                Conversion lift for premium custom builds.
               </p>
             </div>
           </AnimatedSection>
         </div>
-      </Container>
-    </section>
+
+        {/* Cooler Image */}
+        <div className="md:col-span-4 md:row-span-2">
+          <AnimatedSection delay={150} className="h-full">
+            <div className="relative h-full border border-zinc-100 overflow-hidden shadow-2xl">
+              <Image
+                src="/images/cooler.jpg"
+                alt="Orbit Hardware Systems"
+                fill
+                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 scale-110 hover:scale-100"
+              />
+            </div>
+          </AnimatedSection>
+        </div>
+
+        {/* Results Mobo Image */}
+        <div className="md:col-span-4 md:row-span-3">
+          <AnimatedSection delay={300} className="h-full">
+            <div className="relative h-full border border-zinc-100 overflow-hidden shadow-2xl">
+              <Image
+                src="/images/result-mobo.jpg"
+                alt="Motherboard Architecture"
+                fill
+                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+              />
+              <div className="absolute bottom-12 left-12 z-10">
+                <span className="font-condensed font-bold text-[13px] tracking-[0.2em] text-white bg-[#FF5500] px-5 py-3 uppercase italic">
+                  ORBIT // CORE 1.0
+                </span>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+
+        {/* Devices Image */}
+        <div className="md:col-span-4 md:row-span-2">
+          <AnimatedSection delay={450} className="h-full">
+            <div className="relative h-full border border-zinc-100 overflow-hidden shadow-2xl">
+              <Image
+                src="/images/devices.jpg"
+                alt="Responsive Systems"
+                fill
+                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+              />
+            </div>
+          </AnimatedSection>
+        </div>
+
+        {/* Orange Sync Latency block */}
+        <div className="md:col-span-4 md:row-span-1">
+          <AnimatedSection delay={600} className="h-full">
+            <div className="bg-[#FF5500] h-full p-12 flex flex-col justify-end group overflow-hidden">
+              <span className="font-condensed font-bold text-[11px] tracking-[0.3em] text-white/60 uppercase mb-6 block italic">
+                SYNC LATENCY
+              </span>
+              <span className="heading-heavy text-[64px] md:text-[84px] text-white leading-none tracking-tighter">
+                0.2s
+              </span>
+              <p className="font-condensed font-bold text-[12px] tracking-[0.1em] text-white/80 uppercase mt-6 leading-relaxed">
+                Global heartbeat infrastructure.
+              </p>
+            </div>
+          </AnimatedSection>
+        </div>
+
+        {/* ₹42M Stat Block */}
+        <div className="md:col-span-4 md:row-span-1">
+          <AnimatedSection delay={750} className="h-full">
+            <div className="bg-[#111111] h-full p-12 flex flex-col justify-end">
+              <span className="font-condensed font-bold text-[11px] tracking-[0.3em] text-zinc-600 uppercase mb-6 block italic">
+                VOLUME SCALED
+              </span>
+              <span className="heading-heavy text-[64px] md:text-[84px] text-white leading-none tracking-tighter">
+                ₹42M
+              </span>
+              <p className="font-condensed font-bold text-[12px] tracking-[0.1em] text-zinc-500 uppercase mt-6 leading-relaxed">
+                GMV managed via Orbit Core API.
+              </p>
+            </div>
+          </AnimatedSection>
+        </div>
+
+      </div>
+    </Section>
   );
 }
