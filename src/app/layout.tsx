@@ -1,68 +1,35 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Barlow } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
-const barlowCondensed = Barlow_Condensed({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-barlow-condensed",
-  display: "swap",
+  variable: "--font-inter",
 });
 
-const barlow = Barlow({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
-  display: "swap",
+  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
-  title: "TITANIUM.AI — We Build The Software For PC Shops",
-  description:
-    "The only digital setup made for local PC shops. Get a professional website that syncs your stock automatically and helps you sell across India.",
-  keywords: [
-    "PC shop software",
-    "hardware store website",
-    "PC components India",
-    "gaming shop online",
-    "stock sync software",
-  ],
-  authors: [{ name: "Titanium Digital" }],
-  openGraph: {
-    title: "TITANIUM.AI — We Build The Software For PC Shops",
-    description:
-      "The only digital setup made for local PC shops. Get a professional website that syncs your stock automatically and helps you sell across India.",
-    type: "website",
-    locale: "en_IN",
-    siteName: "TITANIUM.AI",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TITANIUM.AI — We Build The Software For PC Shops",
-    description:
-      "The only digital setup made for local PC shops. Get a professional website that syncs your stock automatically and helps you sell across India.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "https://titanium.ai",
-  },
+  title: "ORBIT — Premium Digital Solutions for PC Hardware Businesses",
+  description: "ORBIT builds premium websites, AI automation systems, and digital solutions for local PC hardware shops across India.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${barlowCondensed.variable} ${barlow.variable}`}
-    >
-      <body className="antialiased bg-white font-sans text-zinc-900 overflow-x-hidden min-h-screen w-full">
-        {children}
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+      <body className="min-h-screen flex flex-col font-sans selection:bg-orbit selection:text-white">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,29 +1,27 @@
-import Navbar from "@/components/layout/Navbar";
-import Hero from "@/components/sections/Hero";
-import Services from "@/components/sections/Services";
-import OldVsNew from "@/components/sections/OldVsNew";
-import Results from "@/components/sections/Results";
-import Team from "@/components/sections/Team";
-import Pricing from "@/components/sections/Pricing";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/layout/Footer";
-import CursorProvider from "@/components/ui/CursorProvider";
+import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/shared/Marquee";
+import { About } from "@/components/home/About";
+import { WhyOrbit } from "@/components/home/WhyOrbit";
+import { ServicesPreview } from "@/components/home/ServicesPreview";
+import { Process } from "@/components/home/Process";
+import { Team } from "@/components/home/Team";
+import { PricingPreview } from "@/components/home/PricingPreview";
+import { Testimonials } from "@/components/home/Testimonials";
+import { CTA } from "@/components/home/CTA";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <CursorProvider />
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <OldVsNew />
-        <Results />
-        <Team />
-        <Pricing />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Marquee />
+      <About />
+      <WhyOrbit />
+      <ServicesPreview />
+      <Process />
+      <Team />
+      <PricingPreview />
+      <Testimonials />
+      <CTA />
     </>
   );
 }
